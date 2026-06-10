@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>xfheOS</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Welcome Screen -->
+    <div id="welcome-screen">
+        <div class="welcome-content">
+            <img src="https://assets.hackclub.com/icon-rounded.png" alt="Profile" class="profile-pic">
+            <h1>Welcome to xfheOS</h1>
+            <p>A personal web-based operating system.</p>
+            <button id="enter-btn">Enter Desktop</button>
+        </div>
+    </div>
+
+    <!-- Desktop Environment -->
+    <div id="desktop" class="hidden">
+        <!-- Top Bar -->
+        <div class="top-bar">
+            <div class="left-items">
+                <span class="apple-logo"></span>
+                <span style="font-weight: 600;">xfheOS</span>
+                <span>File</span>
+                <span>Edit</span>
+                <span>View</span>
+                <span>Go</span>
+            </div>
+            <div class="right-items">
+                <span id="clock">12:00 PM</span>
+            </div>
+        </div>
+
+        <!-- Apps Container -->
+        <div id="apps-container">
+            <!-- About Window -->
+            <div class="window" id="about-window" data-app="about">
+                <div class="title-bar">
+                    <div class="window-controls">
+                        <span class="close-btn" onclick="closeWindow('about-window')"></span>
+                        <span class="min-btn" onclick="minimizeWindow('about-window')"></span>
+                        <span class="max-btn" onclick="maximizeWindow('about-window')"></span>
+                    </div>
+                    <div class="title">About Me</div>
+                </div>
+                <div class="window-content">
+                    <h2>Hello World!</h2>
+                    <p>Welcome to my personal OS. Feel free to look around and explore my projects.</p>
+                </div>
+            </div>
+
+            <!-- Calculator Window -->
+            <div class="window hidden" id="calc-window" data-app="calc" style="width: 300px; height: 420px; top: 100px; left: 200px;">
+                <div class="title-bar">
+                    <div class="window-controls">
+                        <span class="close-btn" onclick="closeWindow('calc-window')"></span>
+                        <span class="min-btn" onclick="minimizeWindow('calc-window')"></span>
+                        <span class="max-btn" onclick="maximizeWindow('calc-window')"></span>
+                    </div>
+                    <div class="title">Calculator</div>
+                </div>
+                <div class="window-content calc-content">
+                    <div class="calc-display" id="calc-display">0</div>
+                    <div class="calc-keys">
+                        <button class="calc-btn operator" onclick="clearCalc()">C</button>
+                        <button class="calc-btn operator" onclick="appendCalc('(')">(</button>
+                        <button class="calc-btn operator" onclick="appendCalc(')')">)</button>
+                        <button class="calc-btn operator" onclick="appendCalc('/')">÷</button>
+                        
+                        <button class="calc-btn" onclick="appendCalc('7')">7</button>
+                        <button class="calc-btn" onclick="appendCalc('8')">8</button>
+                        <button class="calc-btn" onclick="appendCalc('9')">9</button>
+                        <button class="calc-btn operator" onclick="appendCalc('*')">×</button>
+                        
+                        <button class="calc-btn" onclick="appendCalc('4')">4</button>
+                        <button class="calc-btn" onclick="appendCalc('5')">5</button>
+                        <button class="calc-btn" onclick="appendCalc('6')">6</button>
+                        <button class="calc-btn operator" onclick="appendCalc('-')">-</button>
+                        
+                        <button class="calc-btn" onclick="appendCalc('1')">1</button>
+                        <button class="calc-btn" onclick="appendCalc('2')">2</button>
+                        <button class="calc-btn" onclick="appendCalc('3')">3</button>
+                        <button class="calc-btn operator" onclick="appendCalc('+')">+</button>
+                        
+                        <button class="calc-btn zero" onclick="appendCalc('0')">0</button>
+                        <button class="calc-btn" onclick="appendCalc('.')">.</button>
+                        <button class="calc-btn operator equal" onclick="calculate()">=</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Notes Window -->
+            <div class="window hidden" id="notes-window" data-app="notes" style="width: 400px; height: 500px; top: 120px; left: 500px;">
+                <div class="title-bar">
+                    <div class="window-controls">
+                        <span class="close-btn" onclick="closeWindow('notes-window')"></span>
+                        <span class="min-btn" onclick="minimizeWindow('notes-window')"></span>
+                        <span class="max-btn" onclick="maximizeWindow('notes-window')"></span>
+                    </div>
+                    <div class="title">Notes</div>
+                </div>
+                <div class="window-content notes-content">
+                    <textarea id="notes-area" placeholder="Write your thoughts here..."></textarea>
+                </div>
+            </div>
+            <!-- Browser Window -->
+            <div class="window hidden" id="browser-window" data-app="browser" style="width: 800px; height: 600px; top: 50px; left: 150px;">
+                <div class="title-bar">
+                    <div class="window-controls">
+                        <span class="close-btn" onclick="closeWindow('browser-window')"></span>
+                        <span class="min-btn" onclick="minimizeWindow('browser-window')"></span>
+                        <span class="max-btn" onclick="maximizeWindow('browser-window')"></span>
+                    </div>
+                    <div class="title">Browser</div>
+                </div>
+                <div class="window-content browser-content">
+                    <iframe src="https://en.wikipedia.org/wiki/Special:Random" frameborder="0"></iframe>
+                </div>
+            </div>
+
+            <!-- Paint Window -->
+            <div class="window hidden" id="paint-window" data-app="paint" style="width: 600px; height: 500px; top: 90px; left: 300px;">
+                <div class="title-bar">
+                    <div class="window-controls">
+                        <span class="close-btn" onclick="closeWindow('paint-window')"></span>
+                        <span class="min-btn" onclick="minimizeWindow('paint-window')"></span>
+                        <span class="max-btn" onclick="maximizeWindow('paint-window')"></span>
+                    </div>
+                    <div class="title">Paint</div>
+                </div>
+                <div class="window-content paint-content">
+                    <div class="paint-controls">
+                        <button onclick="clearCanvas()">Clear</button>
+                        <input type="color" id="paint-color" value="#ffffff">
+                        <input type="range" id="paint-size" min="1" max="20" value="5">
+                    </div>
+                    <canvas id="paint-canvas"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dock -->
+        <div class="dock-container">
+            <div class="dock">
+                <div class="dock-icon" onclick="openWindow('about-window')">
+                    <img src="https://assets.hackclub.com/icon-rounded.png" alt="About">
+                    <span class="tooltip">About</span>
+                </div>
+                <div class="dock-icon" onclick="openWindow('calc-window')">
+                    <div class="icon-placeholder" style="background: #ff9f0a;">=</div>
+                    <span class="tooltip">Calculator</span>
+                </div>
+                <div class="dock-icon" onclick="openWindow('notes-window')">
+                    <div class="icon-placeholder" style="background: #ffd60a; color: #000;">📝</div>
+                    <span class="tooltip">Notes</span>
+                </div>
+                <div class="dock-icon" onclick="openWindow('browser-window')">
+                    <div class="icon-placeholder" style="background: #007aff;">🌐</div>
+                    <span class="tooltip">Browser</span>
+                </div>
+                <div class="dock-icon" onclick="openWindow('paint-window')">
+                    <div class="icon-placeholder" style="background: #ff3b30;">🎨</div>
+                    <span class="tooltip">Paint</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
